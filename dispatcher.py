@@ -3,11 +3,11 @@ class RideDispatcher:
         print(" Dispatching Ride Queue ")
         total_revenue = 0.0
 
-        # Create a for loop through ride list
+        
         for ride in ride_list:
-
-            # Call start_ride(), add calculated_fare() to total_revenue()
             ride.start_ride()
-            total_revenue += ride.calculate_fare()
+            fare = ride.calculate_fare()
+            total_revenue += fare
+            ride.complete_ride()
 
         print(f"\nTotal Revenue for this batch: ₱{total_revenue:.2f}")
